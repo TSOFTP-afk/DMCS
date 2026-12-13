@@ -1,0 +1,111 @@
+{
+  "files": {
+    "demo-skycore": [
+      [
+        "skycore",
+        "Sky Core",
+        "1.0.0",
+        []
+      ]
+    ],
+    "demo-lanterns": [
+      [
+        "lanterns",
+        "Lanterns",
+        "1.0.0",
+        [
+          [
+            "skycore",
+            "required"
+          ]
+        ]
+      ]
+    ],
+    "demo-navigation": [
+      [
+        "navigation",
+        "Navigation",
+        "1.0.0",
+        [
+          [
+            "skycore",
+            "required"
+          ],
+          [
+            "lanterns",
+            "optional"
+          ]
+        ]
+      ]
+    ],
+    "demo-craftboard": [
+      [
+        "craftboard",
+        "Craftboard",
+        "1.0.0",
+        [
+          [
+            "skycore",
+            "required"
+          ]
+        ]
+      ]
+    ],
+    "demo-courier": [
+      [
+        "courier",
+        "Courier",
+        "1.0.0",
+        [
+          [
+            "craftboard",
+            "required"
+          ],
+          [
+            "navigation",
+            "optional"
+          ]
+        ]
+      ]
+    ],
+    "demo-wayfinder": [
+      [
+        "wayfinder",
+        "Wayfinder",
+        "1.0.0",
+        [
+          [
+            "navigation",
+            "required"
+          ],
+          [
+            "courier",
+            "optional"
+          ]
+        ]
+      ]
+    ],
+    "demo-oldcompass": [
+      [
+        "oldcompass",
+        "Old Compass",
+        "1.0.0",
+        [
+          [
+            "wayfinder",
+            "incompatible"
+          ]
+        ]
+      ]
+    ]
+  },
+  "example": [
+    "demo-skycore",
+    "demo-lanterns",
+    "demo-navigation",
+    "demo-craftboard",
+    "demo-courier",
+    "demo-wayfinder",
+    "demo-oldcompass"
+  ]
+}

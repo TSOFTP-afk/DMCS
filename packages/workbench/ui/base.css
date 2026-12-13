@@ -1,0 +1,82 @@
+.mcl {
+  --ink:var(--dsw-alias-label-primary); --text:var(--ink); --muted:var(--dsw-alias-label-secondary);
+  --quiet:var(--muted); --surface:var(--dsw-alias-bg-base);
+  --raised:color-mix(in srgb,var(--ink) 3%,var(--surface));
+  --soft:color-mix(in srgb,var(--ink) 6%,var(--surface));
+  --accent:var(--dsw-alias-state-business-primary);
+  --tint:color-mix(in srgb,var(--accent) 10%,var(--surface));
+  --tone:var(--tint); --accent-soft:var(--tint);
+  --accent-hover:color-mix(in srgb,var(--accent) 88%,var(--ink));
+  --on-accent:var(--dsw-alias-label-primary-foreground);
+  --line:color-mix(in srgb,var(--ink) 12%,var(--surface));
+  --line-strong:color-mix(in srgb,var(--ink) 19%,var(--surface));
+  --good:var(--dsw-alias-state-success-primary); --good-bg:color-mix(in srgb,var(--good) 10%,var(--surface));
+  --danger:var(--dsw-alias-state-error-primary); --bad:var(--danger); --warn:var(--dsw-alias-state-warn-primary);
+  --shadow:0 3px 8px color-mix(in srgb,var(--ink) 4%,transparent),0 16px 46px -18px color-mix(in srgb,var(--ink) 23%,transparent);
+  width:min(1040px,100%); min-width:0; height:min(680px,100%); pointer-events:auto; color:var(--ink);
+  font:14px/1.55 "Segoe UI","Microsoft YaHei UI",sans-serif; overflow-wrap:anywhere;
+}
+@scope (.mcl) {
+  .workbench {
+    container-type:inline-size; position:relative; height:100%; min-height:0; width:100%;
+    border:1px solid var(--line-strong); border-radius:16px; box-shadow:var(--shadow);
+    background:var(--surface); display:grid; grid-template-rows:auto minmax(0,1fr);
+    overflow:hidden; transform-origin:right top;
+  }
+  .wb-head,.wb-head h1,.roster-search,.filters {display:flex;align-items:center}
+  .ic{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round;flex:none;vertical-align:middle}
+  .voxel{flex:none}
+  :where(input:not([type=checkbox]), select) {background:var(--surface);border:1px solid var(--line-strong);border-radius:7px;padding:7px 10px;min-width:0;max-width:100%}
+  select option {background:var(--surface);color:var(--ink)}
+  .row>input[type=search] {flex:1;min-width:min(100%,160px)}
+  .row>.btn,.list-item>.btn,.list-item>.row{flex:none}
+  .roster-search input,.filters select {border:none;background:transparent;padding:0;min-width:0;font:inherit}
+  .roster-search input{flex:1;width:100%;outline:none}
+  .filters select {cursor:pointer;width:auto;margin-left:auto;color:var(--muted);font-size:12px}
+  .roster-list{min-height:0;flex:1;overflow:auto;scrollbar-width:thin;padding:1px;position:relative}
+  .filters button:hover,.roster-item:hover,.stats button:hover{background:var(--soft);color:var(--accent)}
+  .launch-title {color:var(--good)}
+  [data-state=blocked] .launch-title {color:var(--danger)}
+  [data-state=checking] .launch-title,[data-state=starting] .launch-title {color:var(--muted)}
+  .btn.btn-stop {color:var(--danger);border-color:var(--danger)}
+  .btn.btn-primary {background:var(--accent);color:var(--on-accent)}
+  #instance-favorite[aria-pressed=true] {color:var(--accent);background:var(--tint)}
+  .mcl-dialog {width:min(92vw,470px);max-height:85dvh;overflow:auto;border:1px solid var(--line);border-radius:14px;
+    color:var(--ink);background:var(--surface);margin:auto;padding:0;box-shadow:var(--shadow)}
+  .mcl-dialog>.stack {padding:20px}
+  .mcl-dialog::backdrop{background:color-mix(in srgb,var(--ink) 25%,transparent)}
+  .mcl-dialog .roster.picker {display:flex;padding:0;border:0;background:none;max-height:58dvh}
+  .mcl-dialog .roster-list {flex:0 1 auto}
+  .mcl-dialog h2 {font-size:18px}
+  .account-modes {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;border-radius:11px;background:var(--raised)}
+  .account-modes label {position:relative;cursor:pointer;min-width:0}
+  .account-modes input {position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+  .account-modes span {display:block;text-align:center;padding:9px 3px;border-radius:8px;font-weight:600;color:var(--muted)}
+  .account-modes input:checked+span {background:var(--surface);color:var(--accent);box-shadow:0 1px 4px #0002}
+  .account-modes input:focus-visible+span {outline:2px solid var(--accent);outline-offset:1px}
+  .account-note {padding:16px;border-radius:10px;border:1px solid var(--line)}
+  .stack {grid-template-columns:minmax(0,1fr);align-content:start}
+  .empty {place-content:center;justify-items:center}
+  progress {display:block;width:100%;height:7px;accent-color:var(--accent)}
+  .workbench>.page,.inspector,.roster-list,.mcl-dialog,.console {overscroll-behavior:contain}
+  .list-item,.pool-file,.mcl-result article {border-bottom:1px solid var(--line);padding:11px 0}
+  .list-item {display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px}
+  .list-item>div{min-width:0}
+  .pool-file summary {cursor:pointer}
+  .console {background:var(--raised);color:var(--ink);padding:12px;max-height:380px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;
+    font:12px/1.65 Consolas,monospace;border-radius:9px;border:1px solid var(--line)}
+  [role=alert],.bad {color:var(--danger)}
+  .alert {background:var(--surface);padding:12px;position:absolute;inset:auto 10px 10px;box-shadow:var(--shadow);border:1px solid var(--line);border-radius:9px;z-index:4}
+  #mcl-detail .pref-block {max-width:620px}
+  .mcl-query {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+  .mcl-recipe-input {grid-column:1/-1;display:grid;gap:5px;color:var(--muted);font-size:12px}
+  .mcl-muted,.mcl-result p {color:var(--muted);font-size:13px}
+  .mcl-result h3 {margin-block:8px}
+  .mcl-result ul {font-size:12px;padding-left:18px}
+  @container(max-width:400px){.mcl-query{grid-template-columns:1fr}.list-item {flex-wrap:wrap}}
+  @media(max-height:700px),(max-width:680px){.workbench {border-radius:12px}}
+  @media(prefers-reduced-motion:no-preference){
+    :scope:not([data-motion=off]) :is(.page,#mcl-detail,.vista-copy) {animation:mcl-enter .22s ease-out}
+  }
+  @keyframes mcl-enter {from {opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+}

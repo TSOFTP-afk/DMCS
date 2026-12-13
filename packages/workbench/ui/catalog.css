@@ -1,0 +1,75 @@
+@scope (.mcl-catalog) {
+  :scope { min-width: 0; overflow-wrap: anywhere; }
+  :scope, .stack { grid-template-columns: minmax(0,1fr); }
+  .cat-switch { display: flex; flex-wrap: wrap; gap: 5px; }
+  .download-tabs { border-bottom: 1px solid var(--line); padding-bottom: 7px; }
+  .cat-switch button {
+    background: transparent; color: var(--muted); border-radius: 6px; border: 1px solid transparent;
+    padding: 4px 11px; min-height: 33px;
+  }
+  .cat-switch button:hover { background: var(--raised); color: var(--ink); }
+  .cat-switch button:is([aria-selected=true],[aria-pressed=true]) {
+    background: var(--tint); color: var(--accent); font-weight: 650;
+  }
+  .cat-note { gap: 4px 12px; }
+  .cat-box, details { border-radius: 8px; border: 1px solid var(--line); min-width: 0; }
+  .cat-box { background: var(--raised); padding: 9px 11px; gap: 6px; }
+  .cat-box select { max-width: min(100%, 540px); flex: 1 1 190px; }
+  .cat-filters { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(135px,100%),1fr)); gap: 8px; }
+  .cat-filters label { min-width: 0; }
+  input[type=search], select {
+    min-height: 35px; padding: 6px 9px; min-width: 0; max-width: 100%; color: var(--ink); background: var(--surface);
+    border: 1px solid var(--line-strong, var(--line)); border-radius: 7px; font-size: 13px;
+  }
+  input[type=search] { width: 100%; min-height: 40px; }
+  .cat-query input { flex: 1 1 190px; width: auto; }
+  .cat-query select { flex: 0 1 auto; }
+  input[type=checkbox] { accent-color: var(--accent); flex: none; width: 15px; height: 15px; }
+  .cat-results { border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+  .cat-card {
+    display: grid; grid-template-columns: 40px minmax(0,1fr) auto; align-items: start;
+    border: 0; border-bottom: 1px solid var(--line); width: 100%; background: var(--surface);
+    color: var(--ink); padding: 12px 4px; gap: 11px; text-align: left;
+  }
+  .cat-card:hover { background: var(--raised); }
+  .cat-card:focus-visible { outline-offset: -2px; }
+  .cat-card > .muted { align-self: center; font-size: 19px; padding-inline: 3px; }
+  .cat-icon {
+    display: grid; place-items: center; width: 40px; height: 40px; border-radius: 8px;
+    color: var(--accent); background: var(--tint); font-size: 13px; font-weight: 750; flex: none;
+  }
+  .cat-card:nth-of-type(3n+1) .cat-icon { color: var(--good, var(--accent)); background: var(--good-bg, var(--tint)); }
+  .cat-card:nth-of-type(3n) .cat-icon { color: var(--warn, var(--accent)); background: var(--warn-bg, var(--tint)); }
+  .cat-copy { display: grid; gap: 3px; min-width: 0; }
+  .cat-meta { gap: 4px 6px; }
+  .cat-badge {
+    border-radius: 4px; padding: 1px 5px; border: 1px solid var(--line);
+    color: var(--muted); font-size: 11px; white-space: nowrap;
+  }
+  .cat-back { justify-self: start; min-height: 26px; }
+  summary { padding: 8px 10px; cursor: pointer; font-size: 13px; background: var(--raised); border-radius: 8px; }
+  summary .cat-badge { margin-left: 8px; background: var(--tint); color: var(--accent); }
+  .cat-dep {
+    display: block; border: 0; text-align: left; background: var(--tint); color: var(--accent);
+    font-weight: 600; width: calc(100% - 20px); margin: 7px 10px; padding: 8px 10px;
+    font-size: 12px; border-radius: 6px;
+  }
+  .cat-dep:hover { text-decoration: underline; }
+  .cat-row {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 7px 12px; justify-content: space-between;
+    border-bottom: 1px solid var(--line); padding: 9px 2px;
+  }
+  details .cat-row { margin-inline: 10px; }
+  .cat-row:last-child { border-bottom: 0; }
+  .cat-error { color: var(--danger, var(--bad)); }
+  .cat-steps { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 7px 24px; margin: 0; font-size: 13px; color: var(--muted); }
+  .cat-steps li[aria-current] { color: var(--accent); font-weight: 650; }
+  progress { width: 100%; height: 8px; accent-color: var(--accent); }
+  @container (max-width: 520px) {
+    .cat-switch { gap: 3px; }
+    .cat-switch button { font-size: 13px; padding-inline: 8px; }
+    .cat-query input { flex-basis: 100%; }
+    .cat-query select { flex: 1; }
+    .cat-filters { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  }
+}

@@ -1,0 +1,72 @@
+@scope (.mcl) {
+  .pref-grid {
+    display:grid; grid-template-columns:minmax(0,1.23fr) minmax(0,1fr);
+    align-items:start; gap:16px; font-size:13px; line-height:1.5;
+  }
+  .pref-side {display:grid; grid-template-columns:minmax(0,1fr); gap:16px}
+  .pref-card {
+    display:grid; grid-template-columns:minmax(0,1fr); gap:14px; min-width:0;
+    border:1px solid var(--line); border-radius:13px; background:var(--surface);
+    padding:18px; overflow-wrap:anywhere;
+  }
+  .pref-card h3 {display:flex; align-items:center; gap:9px; font-size:15px; min-width:0}
+  .pref-card h3 .ic {width:29px; height:29px; padding:5px; color:var(--accent); border-radius:8px; background:var(--tint)}
+  .pref-card .row-between {gap:6px 12px}
+  .pref-card .row {gap:8px}
+  .pref-card .btn {min-height:34px; padding:6px 12px}
+  .pref-card .btn-primary {border-color:transparent; min-width:84px}
+  .pref-card .btn-primary:disabled {background:var(--soft);color:var(--muted);opacity:1}
+  .pref-card .text-link {font-size:12px}
+  .pref-card input:not([type=radio]) {font-size:13px; padding:8px 10px; border-radius:8px; width:100%; min-width:0}
+  .pref-card input::placeholder {color:var(--quiet)}
+  .pref-card .forget-pcl {color:var(--muted);font-weight:500}
+  .pref-card .forget-pcl:hover {color:var(--danger)}
+  .pcl-settings .stack {gap:8px}
+  .pcl-settings .path-control {display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px}
+  .pcl-settings #pcl-root {font-family:Consolas,"Microsoft YaHei",monospace}
+  .pcl-preview {
+    display:grid; grid-template-columns:minmax(0,1fr); gap:12px;
+    padding:14px; border-radius:10px; background:var(--raised);
+  }
+  .pcl-preview dl {margin:0; display:grid; grid-template-columns:minmax(0,auto) minmax(0,1fr); gap:11px 14px}
+  .pcl-preview dt {color:var(--muted);max-width:150px}
+  .pcl-preview dd {margin:0; text-align:right; font-variant-numeric:tabular-nums}
+  .pcl-preview .pcl-saved {display:flex; align-items:center; gap:5px; color:var(--good); font-size:12px}
+  .pcl-preview .pcl-saved::before {content:""; width:6px; height:6px; background:currentColor; border-radius:50%}
+  .pcl-preview .pcl-confirm {border-top:1px solid var(--line); padding-top:12px; gap:10px 12px}
+  .pcl-confirm p {flex:1 1 180px}
+  .pref-card .launch-profile .btn {max-width:100%;overflow-wrap:anywhere}
+  .pref-card.pref-block {gap:11px}
+  .pref-card.pref-block h3+p {margin-top:-3px}
+  .pref-card .launch-profile {margin-top:2px}
+  .pref-card .memory-field {display:flex;align-items:center;gap:6px;justify-content:space-between;flex-wrap:wrap}
+  .pref-card .memory-field input {width:128px;text-align:right;font-variant-numeric:tabular-nums}
+  .pref-card .memory-presets {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:-4px}
+  .memory-presets button {
+    font-size:12px; padding:6px 2px; border-radius:7px;
+    border:1px solid transparent; color:var(--ink); background:var(--raised);
+  }
+  .memory-presets button:hover {background:var(--tint);color:var(--accent);border-color:var(--accent)}
+  .pref-card .pref-save {padding-top:13px;border-top:1px solid var(--line)}
+  .pref-save [role=status] {color:var(--good);font-size:12px}
+  .appearance-settings {gap:12px}
+  .appearance-settings #mcl-motion {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .appearance-settings #mcl-motion span {padding:7px 4px}
+  .appearance-settings #mcl-motion input:disabled {cursor:default}
+  .appearance-settings #mcl-motion input:disabled+span {opacity:.64}
+  @container (max-width:850px) {
+    .pref-grid,.pref-side {gap:12px}
+    .pref-card {padding:14px}
+    .pcl-preview {padding:12px}
+  }
+  @container (max-width:719px) {
+    .pref-grid {grid-template-columns:minmax(0,1fr)}
+  }
+  @container (max-width:360px) {
+    .pref-card {padding:12px}
+    .pref-card .memory-field input {width:106px}
+    .pcl-preview dl {grid-template-columns:minmax(0,1fr); gap:4px}
+    .pcl-preview dd {text-align:left; margin-bottom:6px}
+    .pcl-settings .path-control {grid-template-columns:minmax(0,1fr)}
+  }
+}

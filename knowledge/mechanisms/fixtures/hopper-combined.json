@@ -1,0 +1,21 @@
+{
+  "op": "search",
+  "query": "漏斗的合成和锁定机制",
+  "mode": "combined",
+  "scope": {
+    "edition": "java",
+    "version": "1.20.1",
+    "mod_environment": "vanilla"
+  },
+  "seeds": [
+    "mechanism.hopper.redstone_locking"
+  ],
+  "recipe_output": "java:item:minecraft:hopper",
+  "direction": "forward",
+  "budget": {
+    "max_depth": 2,
+    "node_budget": 3,
+    "edge_budget": 2,
+    "timeout_ms": 5000
+  }
+}

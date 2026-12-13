@@ -1,0 +1,413 @@
+{
+  "release_id": "vanilla-1_20_1-mechanisms-2",
+  "versions": [
+    "1.20.1"
+  ],
+  "evidence": [
+    {
+      "id": "source.hopper.power",
+      "kind": "game_client_bytecode",
+      "locator": "https://piston-data.mojang.com/v1/objects/6c48521eed01fe2e8ecdadbd5ae348415f3c47da/client.txt · HopperBlock#checkPoweredState, 153–157",
+      "source_version": "1.20.1",
+      "receipt": "Mojang Java 1.20.1 client.jar SHA-1 0c3ec587af28e5a785c0b4a7b8a30f9a8f78f838。javap -c -p -classpath <jar> ctf dal。原版客户端字节码中，邻居供能状态经取反后写入 ENABLED。"
+    },
+    {
+      "id": "source.hopper.active",
+      "kind": "game_client_bytecode",
+      "locator": "https://piston-data.mojang.com/v1/objects/6c48521eed01fe2e8ecdadbd5ae348415f3c47da/client.txt · HopperBlockEntity#tryMoveItems, 107–128；#ejectItems, 142–168",
+      "source_version": "1.20.1",
+      "receipt": "Mojang Java 1.20.1 client.jar SHA-1 0c3ec587af28e5a785c0b4a7b8a30f9a8f78f838。javap -c -p -classpath <jar> ctf dal。发起方先判断无冷却、ENABLED，再调用自身的主动传输分支。"
+    },
+    {
+      "id": "source.hopper.incoming",
+      "kind": "game_client_bytecode",
+      "locator": "https://piston-data.mojang.com/v1/objects/6c48521eed01fe2e8ecdadbd5ae348415f3c47da/client.txt · HopperBlockEntity#addItem, 247–260；#tryMoveInItem, 278–311；#getAttachedContainer, 316–317",
+      "source_version": "1.20.1",
+      "receipt": "Mojang Java 1.20.1 client.jar SHA-1 0c3ec587af28e5a785c0b4a7b8a30f9a8f78f838。javap -c -p -classpath <jar> ctf dal。目标接收路径检查格子和兼容堆叠容量，未读取目标的 ENABLED。"
+    },
+    {
+      "id": "source.iron_ore.destroy",
+      "kind": "game_client_bytecode",
+      "locator": "https://piston-data.mojang.com/v1/objects/6c48521eed01fe2e8ecdadbd5ae348415f3c47da/client.txt · ServerPlayerGameMode#destroyBlock, 237–277；BlockBehaviour#getDestroyProgress, 384–389",
+      "source_version": "1.20.1",
+      "receipt": "官方 1.20.1 client.jar SHA-1 0c3ec587af28e5a785c0b4a7b8a30f9a8f78f838。可用 javap -c -p -classpath <jar> aih dca 检查。BlockBehaviour 的采掘进度计算使用不同除数，木镐仍可积累进度。在到达生存采掘的相应分支时，先移除方块，移除成功且工具合格才调用 playerDestroy。"
+    },
+    {
+      "id": "source.iron_ore.tool",
+      "kind": "game_client_bytecode",
+      "locator": "https://piston-data.mojang.com/v1/objects/6c48521eed01fe2e8ecdadbd5ae348415f3c47da/client.txt · Blocks#IRON_ORE；Player#hasCorrectToolForDrops, 804；DiggerItem#isCorrectToolForDrops, 70–84；Tiers 静态初始化, 9–15",
+      "source_version": "1.20.1",
+      "receipt": "官方 1.20.1 client.jar SHA-1 0c3ec587af28e5a785c0b4a7b8a30f9a8f78f838。可用 javap -c -p -classpath <jar> cpo byo cej cho 检查对应路径。铁矿石设置需要合适工具。镐的工具等级低于所需等级会使掉落资格检查失败。木镐和金镐等级为 0，石镐为 1，等级只是资格检查的一部分，工具类型仍须匹配。"
+    },
+    {
+      "id": "source.iron_ore.stone_tag",
+      "kind": "game_data",
+      "locator": "https://piston-data.mojang.com/v1/objects/0c3ec587af28e5a785c0b4a7b8a30f9a8f78f838/client.jar!/data/minecraft/tags/blocks/needs_stone_tool.json",
+      "source_version": "1.20.1",
+      "sha256": "5771062381aa0c36701dce62d9120c21495e2c974f2d5ac7a9aaa3c30901f794",
+      "receipt": "SHA-256 针对 JAR 内条目的原始字节。values 包含 minecraft:iron_ore。"
+    },
+    {
+      "id": "source.iron_ore.pickaxe_tag",
+      "kind": "game_data",
+      "locator": "https://piston-data.mojang.com/v1/objects/0c3ec587af28e5a785c0b4a7b8a30f9a8f78f838/client.jar!/data/minecraft/tags/blocks/mineable/pickaxe.json",
+      "source_version": "1.20.1",
+      "sha256": "17a958ee83eda72aca172014005a3931d621cf5c2cf1dac0f0a0b671d7a0592f",
+      "receipt": "SHA-256 针对 JAR 内条目的原始字节。values 包含 minecraft:iron_ore，矿石落入镐对应的可采掘标签。"
+    },
+    {
+      "id": "source.iron_ore.loot_table",
+      "kind": "game_data",
+      "locator": "https://piston-data.mojang.com/v1/objects/0c3ec587af28e5a785c0b4a7b8a30f9a8f78f838/client.jar!/data/minecraft/loot_tables/blocks/iron_ore.json",
+      "source_version": "1.20.1",
+      "sha256": "74dbb94e0db426f95d81b9306855ea3cb9b5305414a321fac06e679f854fcd3f",
+      "receipt": "SHA-256 针对 JAR 内条目的原始字节。/pools/0/entries/0/children。首个分支判断精准采集并给出铁矿石，后备分支给出粗铁，并对时运使用 ore_drops。此处只证实战利品表内部分支。"
+    }
+  ],
+  "entities": [
+    {
+      "id": "java:block:minecraft:hopper",
+      "registry": "block",
+      "resource_id": "minecraft:hopper",
+      "names": [
+        "漏斗",
+        "漏斗方块",
+        "Hopper"
+      ],
+      "version": "1.20.1"
+    },
+    {
+      "id": "java:item:minecraft:hopper",
+      "registry": "item",
+      "resource_id": "minecraft:hopper",
+      "names": [
+        "漏斗",
+        "漏斗物品",
+        "Hopper"
+      ],
+      "version": "1.20.1"
+    },
+    {
+      "id": "java:block:minecraft:iron_ore",
+      "registry": "block",
+      "resource_id": "minecraft:iron_ore",
+      "names": [
+        "铁矿石",
+        "普通铁矿石",
+        "Iron Ore"
+      ],
+      "version": "1.20.1"
+    },
+    {
+      "id": "java:item:minecraft:iron_ore",
+      "registry": "item",
+      "resource_id": "minecraft:iron_ore",
+      "names": [
+        "铁矿石",
+        "铁矿石物品",
+        "Iron Ore"
+      ],
+      "version": "1.20.1"
+    },
+    {
+      "id": "java:item:minecraft:raw_iron",
+      "registry": "item",
+      "resource_id": "minecraft:raw_iron",
+      "names": [
+        "粗铁",
+        "Raw Iron"
+      ],
+      "version": "1.20.1"
+    },
+    {
+      "id": "java:item:minecraft:wooden_pickaxe",
+      "registry": "item",
+      "resource_id": "minecraft:wooden_pickaxe",
+      "names": [
+        "木镐",
+        "Wooden Pickaxe"
+      ],
+      "version": "1.20.1"
+    },
+    {
+      "id": "java:item:minecraft:stone_pickaxe",
+      "registry": "item",
+      "resource_id": "minecraft:stone_pickaxe",
+      "names": [
+        "石镐",
+        "Stone Pickaxe"
+      ],
+      "version": "1.20.1"
+    },
+    {
+      "id": "java:item:minecraft:golden_pickaxe",
+      "registry": "item",
+      "resource_id": "minecraft:golden_pickaxe",
+      "names": [
+        "金镐",
+        "Golden Pickaxe"
+      ],
+      "version": "1.20.1"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "entity.hopper",
+      "variant_id": "entity.hopper.java.1_20_1",
+      "version": "1.20.1",
+      "revision": 1,
+      "kind": "entity",
+      "title": "漏斗方块",
+      "aliases": [
+        "漏斗",
+        "Hopper"
+      ],
+      "summary": "漏斗方块及其物品传输机制。",
+      "content": "漏斗具有主动传输行为，并可作为其他漏斗的接收容器。",
+      "entity_refs": [
+        "java:block:minecraft:hopper"
+      ],
+      "source_refs": [
+        "source.hopper.active",
+        "source.hopper.incoming"
+      ]
+    },
+    {
+      "id": "mechanism.hopper.redstone_locking",
+      "variant_id": "mechanism.hopper.redstone_locking.java.1_20_1",
+      "version": "1.20.1",
+      "revision": 1,
+      "kind": "mechanism",
+      "title": "漏斗红石锁定",
+      "aliases": [
+        "漏斗锁定",
+        "Hopper Locking"
+      ],
+      "summary": "红石供能会暂停漏斗自身发起的传输。",
+      "content": "在原版 Java 1.20.1 中，漏斗检测到相邻红石供能时将 ENABLED 设为 false。发起传输的漏斗在执行主动推出和主动吸取前需要满足 ENABLED 且不在冷却中。",
+      "entity_refs": [
+        "java:block:minecraft:hopper"
+      ],
+      "source_refs": [
+        "source.hopper.power",
+        "source.hopper.active"
+      ]
+    },
+    {
+      "id": "mechanism.hopper.item_transfer",
+      "variant_id": "mechanism.hopper.item_transfer.java.1_20_1",
+      "version": "1.20.1",
+      "revision": 1,
+      "kind": "mechanism",
+      "title": "漏斗主动传输",
+      "aliases": [
+        "漏斗推拉",
+        "Hopper Transfer"
+      ],
+      "summary": "传输规则由发起动作的漏斗检查。",
+      "content": "主动传输由满足 ENABLED、冷却和库存条件的发起漏斗执行。进行主动推出时，出口朝向决定目标容器。",
+      "entity_refs": [
+        "java:block:minecraft:hopper"
+      ],
+      "source_refs": [
+        "source.hopper.active"
+      ]
+    },
+    {
+      "id": "mechanism.hopper.external_insert",
+      "variant_id": "mechanism.hopper.external_insert.java.1_20_1",
+      "version": "1.20.1",
+      "revision": 1,
+      "kind": "mechanism",
+      "title": "其他漏斗向漏斗推入",
+      "aliases": [
+        "漏斗被动接收",
+        "External Hopper Insertion"
+      ],
+      "summary": "锁定目标仍可能接收另一个漏斗推入的物品。",
+      "content": "当另一个漏斗满足主动推出条件、出口朝向作为目标的漏斗，且目标有可插入格子或兼容堆叠容量时，物品仍可进入被红石锁定的目标漏斗。接收路径没有读取目标的 ENABLED。",
+      "entity_refs": [
+        "java:block:minecraft:hopper"
+      ],
+      "source_refs": [
+        "source.hopper.active",
+        "source.hopper.incoming"
+      ]
+    },
+    {
+      "id": "entity.iron_ore",
+      "variant_id": "entity.iron_ore.java.1_20_1",
+      "version": "1.20.1",
+      "revision": 1,
+      "kind": "entity",
+      "title": "普通铁矿石方块",
+      "aliases": [
+        "铁矿石",
+        "普通铁矿石",
+        "Iron Ore"
+      ],
+      "summary": "本条定位普通铁矿石方块及其生存采掘机制。",
+      "content": "作用域为原版 Java 1.20.1 默认数据包，方块为 minecraft:iron_ore。查询采掘时先区分能否破坏、能否触发掉落、通过资格检查后的物品结果。",
+      "entity_refs": [
+        "java:block:minecraft:iron_ore"
+      ],
+      "source_refs": [
+        "source.iron_ore.stone_tag",
+        "source.iron_ore.pickaxe_tag"
+      ]
+    },
+    {
+      "id": "mechanism.iron_ore.block_break",
+      "variant_id": "mechanism.iron_ore.block_break.java.1_20_1",
+      "version": "1.20.1",
+      "revision": 1,
+      "kind": "mechanism",
+      "title": "铁矿石方块破坏与掉落入口",
+      "aliases": [
+        "铁矿石能不能挖掉",
+        "木镐破坏铁矿石",
+        "Iron Ore Block Break"
+      ],
+      "summary": "铁矿石的破坏和物品掉落是两个判定。",
+      "content": "原版 Java 1.20.1 生存模式下，当玩家有操作权限并完成采掘，方块移除在判断工具是否能产生掉落之前。成功移除后，工具还需合格才会进入玩家采掘掉落分支。因此即使持有不合格的木镐，普通铁矿石仍可被破坏。",
+      "entity_refs": [
+        "java:block:minecraft:iron_ore",
+        "java:item:minecraft:wooden_pickaxe"
+      ],
+      "source_refs": [
+        "source.iron_ore.destroy"
+      ]
+    },
+    {
+      "id": "mechanism.iron_ore.harvest_gate",
+      "variant_id": "mechanism.iron_ore.harvest_gate.java.1_20_1",
+      "version": "1.20.1",
+      "revision": 1,
+      "kind": "mechanism",
+      "title": "铁矿石的正确工具与掉落门槛",
+      "aliases": [
+        "木镐挖铁矿石为什么不掉",
+        "石镐挖铁矿石",
+        "铁矿石采掘等级",
+        "Iron Ore Harvest Tool"
+      ],
+      "summary": "普通铁矿石需要石镐等级或更高且符合镐类条件，才会进入物品掉落分支。",
+      "content": "原版 Java 1.20.1 默认数据包中，普通铁矿石需要合适工具，并且同时位于 needs_stone_tool 和 mineable/pickaxe 标签。木镐等级 0，能破坏方块但没有采掘物品掉落。石镐等级 1，符合门槛与工具类型。金镐同为等级 0，也无法通过该门槛。",
+      "entity_refs": [
+        "java:block:minecraft:iron_ore",
+        "java:item:minecraft:wooden_pickaxe",
+        "java:item:minecraft:stone_pickaxe",
+        "java:item:minecraft:golden_pickaxe"
+      ],
+      "source_refs": [
+        "source.iron_ore.tool",
+        "source.iron_ore.stone_tag",
+        "source.iron_ore.pickaxe_tag"
+      ]
+    },
+    {
+      "id": "mechanism.iron_ore.item_drops",
+      "variant_id": "mechanism.iron_ore.item_drops.java.1_20_1",
+      "version": "1.20.1",
+      "revision": 1,
+      "kind": "mechanism",
+      "title": "铁矿石采掘的粗铁与精准采集",
+      "aliases": [
+        "铁矿石为什么掉粗铁",
+        "铁矿石精准采集",
+        "Raw Iron and Silk Touch"
+      ],
+      "summary": "合格工具采掘时，精准采集给出铁矿石物品，常规分支给出粗铁。",
+      "content": "在原版 Java 1.20.1 生存模式玩家采掘普通铁矿石，方块移除成功且工具合格之后执行其战利品表。合格工具有精准采集时给出铁矿石物品。无精准采集时走粗铁分支，无时运时为 1 个粗铁，时运可增加粗铁数量。直接用 /loot mine 读取战利品表只查表内结果，不能代替玩家正确工具校验。",
+      "entity_refs": [
+        "java:block:minecraft:iron_ore",
+        "java:item:minecraft:iron_ore",
+        "java:item:minecraft:raw_iron"
+      ],
+      "source_refs": [
+        "source.iron_ore.destroy",
+        "source.iron_ore.loot_table"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "relation.hopper.01",
+      "version": "1.20.1",
+      "revision": 1,
+      "source": "entity.hopper",
+      "target": "mechanism.hopper.redstone_locking",
+      "kind": "HAS_MECHANISM",
+      "condition": "漏斗方块存在由红石信号控制的锁定状态。",
+      "source_refs": [
+        "source.hopper.power"
+      ]
+    },
+    {
+      "id": "relation.hopper.02",
+      "version": "1.20.1",
+      "revision": 1,
+      "source": "mechanism.hopper.redstone_locking",
+      "target": "mechanism.hopper.item_transfer",
+      "kind": "AFFECTS",
+      "condition": "供能影响本漏斗主动发起的推送与吸取。",
+      "source_refs": [
+        "source.hopper.power",
+        "source.hopper.active"
+      ]
+    },
+    {
+      "id": "relation.hopper.03",
+      "version": "1.20.1",
+      "revision": 1,
+      "source": "mechanism.hopper.item_transfer",
+      "target": "mechanism.hopper.external_insert",
+      "kind": "REFERENCES",
+      "condition": "判断物品是否仍可进入时，从发起者的主动传输规则追到目标容器的插入规则。",
+      "source_refs": [
+        "source.hopper.active",
+        "source.hopper.incoming"
+      ]
+    },
+    {
+      "id": "relation.iron_ore.01",
+      "version": "1.20.1",
+      "revision": 1,
+      "source": "entity.iron_ore",
+      "target": "mechanism.iron_ore.block_break",
+      "kind": "HAS_MECHANISM",
+      "condition": "由玩家完成生存采掘时的方块移除与掉落入口。",
+      "source_refs": [
+        "source.iron_ore.destroy"
+      ]
+    },
+    {
+      "id": "relation.iron_ore.02",
+      "version": "1.20.1",
+      "revision": 1,
+      "source": "mechanism.iron_ore.block_break",
+      "target": "mechanism.iron_ore.harvest_gate",
+      "kind": "REFERENCES",
+      "condition": "方块已经移除后，需要核对正确工具判定才能解释为何有的采掘没有物品。",
+      "source_refs": [
+        "source.iron_ore.destroy",
+        "source.iron_ore.tool",
+        "source.iron_ore.stone_tag",
+        "source.iron_ore.pickaxe_tag"
+      ]
+    },
+    {
+      "id": "relation.iron_ore.03",
+      "version": "1.20.1",
+      "revision": 1,
+      "source": "mechanism.iron_ore.harvest_gate",
+      "target": "mechanism.iron_ore.item_drops",
+      "kind": "REFERENCES",
+      "condition": "通过工具门槛后，以普通铁矿石对应战利品表确定最终物品分支。",
+      "source_refs": [
+        "source.iron_ore.destroy",
+        "source.iron_ore.loot_table"
+      ]
+    }
+  ]
+}

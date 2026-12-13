@@ -1,0 +1,64 @@
+{
+  "name": "@local/minecraft-launcher-dsh",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "dsh": "^0.2.3-alpha.4"
+  },
+  "bin": {
+    "dsh-minecraft-launcher": "./launcher.mjs"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./agent": "./agent.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.png"
+  },
+  "files": [
+    "index.js",
+    "pcl-settings.mjs",
+    "agent.js",
+    "client.js",
+    "launcher.mjs",
+    "knowledge-atlas.mjs",
+    "knowledge-links.mjs",
+    "game-engine.mjs",
+    "version-manager.mjs",
+    "instance-mods.mjs",
+    "cordis.patch.yml",
+    "locale",
+    "icon.png",
+    "README.md",
+    "paths.mjs",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-session",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  },
+  "dependencies": {
+    "@xmcl/core": "2.16.3",
+    "@xmcl/installer": "6.3.7"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  },
+  "scripts": {
+    "build": "node build-client.mjs",
+    "test": "node build-client.mjs --check && node --check client.js && node --test tests/*.test.mjs"
+  },
+  "packageManager": "pnpm@11.28.5",
+  "license": "MIT"
+}

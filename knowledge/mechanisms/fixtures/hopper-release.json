@@ -1,0 +1,178 @@
+{
+  "release_id": "hopper-demo-1",
+  "versions": [
+    "1.20.1"
+  ],
+  "evidence": [
+    {
+      "id": "source.hopper.power",
+      "kind": "game_client_bytecode",
+      "locator": "https://piston-data.mojang.com/v1/objects/6c48521eed01fe2e8ecdadbd5ae348415f3c47da/client.txt · HopperBlock#checkPoweredState, 153–157",
+      "source_version": "1.20.1",
+      "receipt": "Mojang Java 1.20.1 client.jar SHA-1 0c3ec587af28e5a785c0b4a7b8a30f9a8f78f838。javap -c -p -classpath <jar> ctf dal。原版客户端字节码中，邻居供能状态经取反后写入 ENABLED。"
+    },
+    {
+      "id": "source.hopper.active",
+      "kind": "game_client_bytecode",
+      "locator": "https://piston-data.mojang.com/v1/objects/6c48521eed01fe2e8ecdadbd5ae348415f3c47da/client.txt · HopperBlockEntity#tryMoveItems, 107–128；#ejectItems, 142–168",
+      "source_version": "1.20.1",
+      "receipt": "Mojang Java 1.20.1 client.jar SHA-1 0c3ec587af28e5a785c0b4a7b8a30f9a8f78f838。javap -c -p -classpath <jar> ctf dal。发起方先判断无冷却、ENABLED，再调用自身的主动传输分支。"
+    },
+    {
+      "id": "source.hopper.incoming",
+      "kind": "game_client_bytecode",
+      "locator": "https://piston-data.mojang.com/v1/objects/6c48521eed01fe2e8ecdadbd5ae348415f3c47da/client.txt · HopperBlockEntity#addItem, 247–260；#tryMoveInItem, 278–311；#getAttachedContainer, 316–317",
+      "source_version": "1.20.1",
+      "receipt": "Mojang Java 1.20.1 client.jar SHA-1 0c3ec587af28e5a785c0b4a7b8a30f9a8f78f838。javap -c -p -classpath <jar> ctf dal。目标接收路径检查格子和兼容堆叠容量，未读取目标的 ENABLED。"
+    }
+  ],
+  "entities": [
+    {
+      "id": "java:block:minecraft:hopper",
+      "registry": "block",
+      "resource_id": "minecraft:hopper",
+      "names": [
+        "漏斗",
+        "漏斗方块",
+        "Hopper"
+      ],
+      "version": "1.20.1"
+    },
+    {
+      "id": "java:item:minecraft:hopper",
+      "registry": "item",
+      "resource_id": "minecraft:hopper",
+      "names": [
+        "漏斗",
+        "漏斗物品",
+        "Hopper"
+      ],
+      "version": "1.20.1"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "entity.hopper",
+      "variant_id": "entity.hopper.java.1_20_1",
+      "version": "1.20.1",
+      "revision": 1,
+      "kind": "entity",
+      "title": "漏斗方块",
+      "aliases": [
+        "漏斗",
+        "Hopper"
+      ],
+      "summary": "漏斗方块及其物品传输机制。",
+      "content": "漏斗具有主动传输行为，并可作为其他漏斗的接收容器。",
+      "entity_refs": [
+        "java:block:minecraft:hopper"
+      ],
+      "source_refs": [
+        "source.hopper.active",
+        "source.hopper.incoming"
+      ]
+    },
+    {
+      "id": "mechanism.hopper.redstone_locking",
+      "variant_id": "mechanism.hopper.redstone_locking.java.1_20_1",
+      "version": "1.20.1",
+      "revision": 1,
+      "kind": "mechanism",
+      "title": "漏斗红石锁定",
+      "aliases": [
+        "漏斗锁定",
+        "Hopper Locking"
+      ],
+      "summary": "红石供能会暂停漏斗自身发起的传输。",
+      "content": "在原版 Java 1.20.1 中，漏斗检测到相邻红石供能时将 ENABLED 设为 false。发起传输的漏斗在执行主动推出和主动吸取前需要满足 ENABLED 且不在冷却中。",
+      "entity_refs": [
+        "java:block:minecraft:hopper"
+      ],
+      "source_refs": [
+        "source.hopper.power",
+        "source.hopper.active"
+      ]
+    },
+    {
+      "id": "mechanism.hopper.item_transfer",
+      "variant_id": "mechanism.hopper.item_transfer.java.1_20_1",
+      "version": "1.20.1",
+      "revision": 1,
+      "kind": "mechanism",
+      "title": "漏斗主动传输",
+      "aliases": [
+        "漏斗推拉",
+        "Hopper Transfer"
+      ],
+      "summary": "传输规则由发起动作的漏斗检查。",
+      "content": "主动传输由满足 ENABLED、冷却和库存条件的发起漏斗执行。进行主动推出时，出口朝向决定目标容器。",
+      "entity_refs": [
+        "java:block:minecraft:hopper"
+      ],
+      "source_refs": [
+        "source.hopper.active"
+      ]
+    },
+    {
+      "id": "mechanism.hopper.external_insert",
+      "variant_id": "mechanism.hopper.external_insert.java.1_20_1",
+      "version": "1.20.1",
+      "revision": 1,
+      "kind": "mechanism",
+      "title": "其他漏斗向漏斗推入",
+      "aliases": [
+        "漏斗被动接收",
+        "External Hopper Insertion"
+      ],
+      "summary": "锁定目标仍可能接收另一个漏斗推入的物品。",
+      "content": "当另一个漏斗满足主动推出条件、出口朝向作为目标的漏斗，且目标有可插入格子或兼容堆叠容量时，物品仍可进入被红石锁定的目标漏斗。接收路径没有读取目标的 ENABLED。",
+      "entity_refs": [
+        "java:block:minecraft:hopper"
+      ],
+      "source_refs": [
+        "source.hopper.active",
+        "source.hopper.incoming"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "relation.hopper.01",
+      "version": "1.20.1",
+      "revision": 1,
+      "source": "entity.hopper",
+      "target": "mechanism.hopper.redstone_locking",
+      "kind": "HAS_MECHANISM",
+      "condition": "漏斗方块存在由红石信号控制的锁定状态。",
+      "source_refs": [
+        "source.hopper.power"
+      ]
+    },
+    {
+      "id": "relation.hopper.02",
+      "version": "1.20.1",
+      "revision": 1,
+      "source": "mechanism.hopper.redstone_locking",
+      "target": "mechanism.hopper.item_transfer",
+      "kind": "AFFECTS",
+      "condition": "供能影响本漏斗主动发起的推送与吸取。",
+      "source_refs": [
+        "source.hopper.power",
+        "source.hopper.active"
+      ]
+    },
+    {
+      "id": "relation.hopper.03",
+      "version": "1.20.1",
+      "revision": 1,
+      "source": "mechanism.hopper.item_transfer",
+      "target": "mechanism.hopper.external_insert",
+      "kind": "REFERENCES",
+      "condition": "判断物品是否仍可进入时，从发起者的主动传输规则追到目标容器的插入规则。",
+      "source_refs": [
+        "source.hopper.active",
+        "source.hopper.incoming"
+      ]
+    }
+  ]
+}
