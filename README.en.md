@@ -73,6 +73,8 @@ node ./launcher.mjs --help
 
 Found a counterexample? Include the game version, mods or data packs, triggering conditions, observed behavior and an entry ID or source. Remove account names, tokens and personal paths before sharing logs.
 
+Opening a PR? See the [contribution guide](./CONTRIBUTING.md) for how to describe the design, AI assistance and verification results.
+
 ## Acknowledgments and sources
 
 - Thank you to **DeepSeek (DS)** and the [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) team. The plugin system lets the workbench and AI tools share the same operations.

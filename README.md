@@ -73,6 +73,8 @@ node ./launcher.mjs --help
 
 欢迎提交可复现的反例。请注明游戏版本、是否使用模组或数据包、触发条件、实际结果，以及能核对的条目 ID 或来源。贴日志前请删掉账号、令牌和个人路径。
 
+准备提交 PR？请先看[贡献指南](./CONTRIBUTING.md)，说明设计依据、AI 参与情况和验证结果。
+
 ## 致谢与来源
 
 - 感谢 **DeepSeek（DS）** 与 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 团队。DSH 的插件架构让工作台和 AI 工具可以共用一套操作入口。
